@@ -1,0 +1,75 @@
+---
+title: "Case Study: Analiza danych o samochodach"
+author: "Imię Nazwisko studenta"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+## Zadania do wykonania
+
+### 1. Wczytanie i podstawowa eksploracja danych
+
+```{r load_data}
+### 1. Wczytanie i podstawowa eksploracja danych
+
+# Wczytaj dane mtcars (są już dostępne w bazowym R)
+data("mtcars")
+
+# Wyświetl pierwsze 6 wierszy
+head(mtcars,6)
+
+# Sprawdź strukturę danych
+structure(mtcars)
+
+# Ile jest wierszy w zbiorze danych?
+library(dplyr)
+liczba <- count(mtcars, wt = NULL, sort = FALSE, name = NULL)
+print(liczba)
+# Podsumowanie statystyczne
+summary(mtcars)
+
+```
+
+
+### 2. Analiza z pakietem dplyr
+
+```{r dplyr_analysis}
+library(dplyr)
+
+# Policz ile samochodów ma daną liczbę cylindrów
+cylindry <- mtcars %>% count(cyl)
+cylindry
+# Stwórz podzbiór danych - tylko samochody z silnikiem V8 (8 cylindrów)
+v8 <- mtcars %>% filter(cyl==8)
+v8
+# Ile jest samochodów z silnikiem V8?
+v8_n <- count(v8)
+v8_n
+# Filtrowanie  aut hp> 200 i sortowanie malejąco wg mpg
+
+
+# Jaka jest średnia moc samochodu dla każdej liczby cylindrów?
+
+
+# Które samochody mają najlepsze i najgorsze zużycie paliwa?
+```
+
+### 3. Wizualizacja danych
+
+```{r visualization}
+library(ggplot2)
+
+# Wykres zużycia paliwa w zależności od liczby cylindrów (boxplot)
+
+
+# Scatter plot: moc vs zużycie paliwa
+
+```
+
+
+
+
